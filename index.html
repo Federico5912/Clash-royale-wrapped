@@ -22,7 +22,7 @@ button,input,textarea{font:inherit;letter-spacing:inherit}
 #app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;background:var(--navy)}
 .screen{position:absolute;inset:0}
 .hidden{display:none!important}
-#entry{overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(120% 60% at 50% 0%,#5b2fc9 0%,transparent 60%),linear-gradient(180deg,#14297a,#081240)}
+#entry{overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 28px);background:linear-gradient(180deg,#14297a,#081240)}
 .logo{font-size:38px;line-height:.95;text-align:center;color:var(--gold);text-shadow:0 4px 0 #7a4300,0 8px 0 rgba(0,0,0,.35);margin:6px 0 18px;text-transform:uppercase}
 .logo span{display:block;margin-top:10px;font-size:22px;color:#fff;text-shadow:0 3px 0 #2a1170}
 .panel{background:linear-gradient(#1c3aa8,#122878);border:4px solid #050a26;border-radius:18px;box-shadow:0 0 0 3px var(--gold),0 8px 0 3px rgba(0,0,0,.4);padding:16px;margin:0 4px 22px}
@@ -91,7 +91,7 @@ textarea{height:84px;resize:none;font-size:13px;font-family:ui-monospace,Menlo,m
 .s6{background:linear-gradient(160deg,#d441b3,#4e0f66)}
 .s7{background:linear-gradient(160deg,#35cb6c,#0b4f2c)}
 .s8{background:linear-gradient(160deg,#4a35b8,#150e45)}
-.s9{background:radial-gradient(100% 50% at 50% 0%,#7b3fe0 0,transparent 70%),linear-gradient(180deg,#1b3aa6,#081240)}
+.s9{background:linear-gradient(180deg,#1b3aa6,#081240)}
 .k{font-size:20px;text-transform:uppercase;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45);margin-bottom:8px}
 .big{font-size:clamp(60px,22vw,104px);line-height:1;text-shadow:0 6px 0 rgba(0,0,0,.4);word-break:break-word}
 .big.txt{font-size:clamp(40px,13vw,68px);line-height:1.02}
@@ -128,7 +128,7 @@ textarea{height:84px;resize:none;font-size:13px;font-family:ui-monospace,Menlo,m
 .card .box{background:rgba(5,10,38,.55)}
 .card .box>span{font-size:13px}
 .again{width:100%;margin-top:22px}
-.pop{opacity:0;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i,0)*.13s)}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*.13s)}
 @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.88)}to{opacity:1;transform:none}}
 </style>
 <div id="bars"></div>
