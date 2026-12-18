@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clash Royale Wrapped</title>
+<meta name="theme-color" content="#081240">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+:root{--navy:#081240;--ink:#050a26;--gold:#ffc83d;--gold2:#e8920c;--red:#e5384a;--green:#34c86a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:'Lilita One',Impact,'Arial Black',sans-serif;letter-spacing:.4px}
+button,input,textarea{font:inherit;letter-spacing:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="entry" class="screen">
+<style>
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;background:var(--navy)}
+.screen{position:absolute;inset:0}
+.hidden{display:none!important}
+#entry{overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(120% 60% at 50% 0%,#5b2fc9 0%,transparent 60%),linear-gradient(180deg,#14297a,#081240)}
+.logo{font-size:38px;line-height:.95;text-align:center;color:var(--gold);text-shadow:0 4px 0 #7a4300,0 8px 0 rgba(0,0,0,.35);margin:6px 0 18px;text-transform:uppercase}
+.logo span{display:block;margin-top:10px;font-size:22px;color:#fff;text-shadow:0 3px 0 #2a1170}
+.panel{background:linear-gradient(#1c3aa8,#122878);border:4px solid #050a26;border-radius:18px;box-shadow:0 0 0 3px var(--gold),0 8px 0 3px rgba(0,0,0,.4);padding:16px;margin:0 4px 22px}
+label{display:block;font-size:15px;color:var(--gold);margin:0 0 6px;text-transform:uppercase}
+input,textarea{width:100%;background:#050a26;color:#fff;border:3px solid #2e4fc4;border-radius:12px;padding:12px 14px;font-size:18px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{height:84px;resize:none;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.field{margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;padding:10px 0;border:3px solid #050a26;border-radius:12px;background:#0c1c5e;color:#9fb2ff;font-size:16px;cursor:pointer}
+.tab.on{background:linear-gradient(var(--gold),var(--gold2));color:#3a2000;box-shadow:0 3px 0 #7a4300}
+.btn{display:block;width:100%;padding:15px;border:4px solid #050a26;border-radius:16px;background:linear-gradient(#ffd75e,#f29a0a);color:#3a2000;font-size:22px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 0 #7a4300;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a4300}
+.btn:disabled{filter:grayscale(.6);opacity:.7}
+.btn.alt{background:linear-gradient(#8a55ff,#5a2bc9);color:#fff;box-shadow:0 6px 0 #2a1170;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.msg{min-height:20px;margin:12px 2px 0;font-size:15px;color:#ffb3bb}
+.cmd{height:104px;margin-bottom:8px;color:#bcd0ff}
+.mini{padding:9px;font-size:15px;box-shadow:0 4px 0 #2a1170}
+.acc-title{color:var(--gold);font-size:16px;text-transform:uppercase;margin:0 6px 8px}
+.acc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border:3px solid #050a26;border-radius:14px;background:linear-gradient(#26409a,#1a2f80);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.acc b{font-weight:400;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc i{font-style:normal;color:#c3d0ff;font-size:14px}
+.acc em{font-style:normal;background:var(--gold);color:#3a2000;border-radius:10px;padding:2px 9px;font-size:15px}
+</style>
+<div class="logo">Clash Royale<span>Wrapped</span></div>
+<div class="panel">
+  <div class="field"><label for="tag">Player Tag</label>
+  <input id="tag" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="#2PP0Y8L"></div>
+  <div class="tabs"><button class="tab on" id="tab-api" type="button">API</button><button class="tab" id="tab-json" type="button">Pegar JSON</button></div>
+  <div id="pane-api">
+    <div class="field"><label for="token">Token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Vacío si usas el servidor local"></div>
+  </div>
+  <div id="pane-json" class="hidden">
+    <div class="field"><label for="cmd">Comandos</label>
+    <textarea id="cmd" class="cmd" readonly></textarea>
+    <button class="btn alt mini" id="copycmd" type="button">Copiar comandos</button></div>
+    <div class="field"><label for="jp">JSON de /players/{tag}</label><textarea id="jp" spellcheck="false" placeholder="{ ... }"></textarea></div>
+    <div class="field"><label for="jb">JSON de /battlelog</label><textarea id="jb" spellcheck="false" placeholder="[ ... ]"></textarea></div>
+  </div>
+  <button class="btn" id="go" type="button">Ver mi Wrapped</button>
+  <div class="msg" id="msg" role="status"></div>
+</div>
+<div id="accwrap" class="hidden">
+  <div class="acc-title">Cuentas</div>
+  <div id="acclist"></div>
+</div>
+</section>
+
+<section id="story" class="screen hidden">
+<style>
+#story{background:#000;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#bars{position:absolute;z-index:5;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;gap:4px}
+#bars i{flex:1;height:6px;border-radius:4px;background:rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.4);overflow:hidden}
+#bars i.d{background:var(--gold)}
+#close{position:absolute;z-index:6;right:10px;top:calc(env(safe-area-inset-top) + 24px);width:40px;height:40px;border-radius:50%;border:3px solid #050a26;background:rgba(5,10,38,.65);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+#stage{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top) + 64px) 22px calc(env(safe-area-inset-bottom) + 40px);overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 26px,transparent 26px 52px);pointer-events:none}
+.slide>*{position:relative}
+.s1{background:linear-gradient(160deg,#2e63e0,#0a1a5c)}
+.s2{background:linear-gradient(160deg,#7b3fe0,#2a0e6a)}
+.s3{background:linear-gradient(160deg,#e5384a,#6a0c1c)}
+.s4{background:linear-gradient(160deg,#ffb52e,#a24a00)}
+.s5{background:linear-gradient(160deg,#22b4f0,#073e86)}
+.s6{background:linear-gradient(160deg,#d441b3,#4e0f66)}
+.s7{background:linear-gradient(160deg,#35cb6c,#0b4f2c)}
+.s8{background:linear-gradient(160deg,#4a35b8,#150e45)}
+.s9{background:radial-gradient(100% 50% at 50% 0%,#7b3fe0 0,transparent 70%),linear-gradient(180deg,#1b3aa6,#081240)}
+.k{font-size:20px;text-transform:uppercase;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.45);margin-bottom:8px}
+.big{font-size:clamp(60px,22vw,104px);line-height:1;text-shadow:0 6px 0 rgba(0,0,0,.4);word-break:break-word}
+.big.txt{font-size:clamp(40px,13vw,68px);line-height:1.02}
+.line{font-size:23px;margin-top:14px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.small{font-size:15px;color:rgba(255,255,255,.8);margin-top:8px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.chip{background:rgba(5,10,38,.6);border:3px solid #050a26;box-shadow:0 0 0 2px var(--gold);border-radius:14px;padding:8px 14px;font-size:20px}
+.lvl{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(#5aa0ff,#1a46c4);border:6px solid #050a26;box-shadow:0 0 0 4px var(--gold),0 8px 0 4px rgba(0,0,0,.4);margin-bottom:20px;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+.bar{width:100%;height:30px;border-radius:16px;border:4px solid #050a26;background:rgba(5,10,38,.55);overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(var(--gold),var(--gold2));transition:width 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.bar.split i{background:linear-gradient(#5ff08f,var(--green))}
+.bar.split{background:var(--red)}
+.duo{display:flex;gap:12px;width:100%;margin-top:22px}
+.box{flex:1;background:rgba(5,10,38,.6);border:4px solid #050a26;box-shadow:0 0 0 2px rgba(255,255,255,.25);border-radius:16px;padding:12px 8px}
+.box b{display:block;font-weight:400;font-size:44px;line-height:1.05}
+.box>span{font-size:15px;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.win b{color:#7dffa6}.lose b{color:#ff8b98}
+.rank{width:100%;margin-top:18px;text-align:left}
+.rank div{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;margin-bottom:6px;background:rgba(5,10,38,.6);border:3px solid #050a26;border-radius:12px;font-size:19px}
+.rank div span:last-child{color:var(--gold)}
+.rank .h{background:none;border:0;padding:0 4px;color:var(--gold);font-size:15px;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:20px}
+.grid2 .box{padding:10px 8px;text-align:center}
+.grid2 .box b{font-size:30px}
+.grid2 .box.w{grid-column:span 2}
+.grid2 .box b.sm{font-size:21px}
+.deck{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}
+.deck u{text-decoration:none;font-size:13px;background:rgba(255,255,255,.15);border-radius:8px;padding:2px 7px}
+.card{width:100%;border:5px solid #050a26;border-radius:24px;padding:18px 14px;background:linear-gradient(170deg,#2a4fd0,#14257a 55%,#3a1a8c);box-shadow:0 0 0 4px var(--gold),0 10px 0 4px rgba(0,0,0,.45)}
+.card .brand{font-size:14px;color:var(--gold);text-transform:uppercase}
+.card .nm{font-size:38px;line-height:1;margin:6px 0 2px;text-shadow:0 4px 0 rgba(0,0,0,.4);word-break:break-word}
+.card .sub{font-size:17px;color:#cfdcff}
+.card .grid2{margin-top:14px}
+.card .box{background:rgba(5,10,38,.55)}
+.card .box>span{font-size:13px}
+.again{width:100%;margin-top:22px}
+.pop{opacity:0;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i,0)*.13s)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.88)}to{opacity:1;transform:none}}
+</style>
+<div id="bars"></div>
+<button id="close" type="button" aria-label="Cerrar">✕</button>
+<div id="stage"></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var fmt=new Intl.NumberFormat('es');
+var CAP=16;
+
+/* ---------- utilidades ---------- */
+function N(x){x=Number(x);return isFinite(x)&&x>=0?x:undefined}
+function S(x,n){return typeof x==='string'&&x.trim()?x.trim().slice(0,n||40):undefined}
+function normTag(t){t=String(t||'').trim().toUpperCase().replace(/^#/,'').replace(/O/g,'0');return /^[0289PYLQGRJCUV]{3,15}$/.test(t)?t:null}
+function pretty(s){return String(s).replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').slice(0,40)}
+function el(tag,cls,txt,i){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(i!=null){e.classList.add('pop');e.style.setProperty('--i',i)}return e}
+function cnt(to,dec){var e=el('span','',null,null);e.dataset.to=to;e.dataset.dec=dec||0;e.textContent=fmt.format(0);return e}
+function tick(root){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.querySelectorAll('[data-to]').forEach(function(e){
+    var to=parseFloat(e.dataset.to),dec=parseInt(e.dataset.dec)||0;
+    var f=new Intl.NumberFormat('es',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(reduce){e.textContent=f.format(to);return}
+    var t0=null,dur=1200;
+    (function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),q=1-Math.pow(1-p,3);e.textContent=f.format(to*q);if(p<1)requestAnimationFrame(step)})(performance.now());
+  });
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.querySelectorAll('[data-w]').forEach(function(b){b.style.width=b.dataset.w+'%'})})});
+}
+
+/* ---------- normalización (también para datos guardados, que no son de fiar) ---------- */
+function clean(r){
+  var d={};
+  d.tag=normTag(r.tag)||undefined;
+  d.name=S(r.name,30);d.level=N(r.level);d.arena=S(r.arena);d.clan=S(r.clan);
+  ['battleCount','wins','losses','threeCrown','trophies','best','don','donRec','donTot','maxed'].forEach(function(k){d[k]=N(r[k])});
+  d.fav=S(r.fav);
+  if(Array.isArray(r.top)){d.top=r.top.slice(0,5).map(function(c){return c&&{n:S(c.n),l:N(c.l)}}).filter(function(c){return c&&c.n&&c.l!==undefined})}
+  var b=r.bs;
+  if(b&&typeof b==='object'){
+    var o={n:N(b.n),streak:N(b.streak),mode:S(b.mode),modeN:N(b.modeN),deckN:N(b.deckN)};
+    if(Array.isArray(b.deck))o.deck=b.deck.slice(0,8).map(function(x){return S(x,24)}).filter(Boolean);
+    if(b.best&&typeof b.best==='object')o.best={my:N(b.best.my),op:N(b.best.op),opp:S(b.best.opp,30),mode:S(b.best.mode)};
+    d.bs=o;
+  }
+  return d;
+}
+function fromApi(p,battles){
+  var d={tag:p.tag,name:p.name,level:p.expLevel,arena:p.arena&&p.arena.name,clan:p.clan&&p.clan.name,
+    battleCount:p.battleCount,wins:p.wins,losses:p.losses,threeCrown:p.threeCrownWins,trophies:p.trophies,best:p.bestTrophies,
+    don:p.donations,donRec:p.donationsReceived,donTot:p.totalDonations};
+  var fav=p.currentFavouriteCard||p.currentFavoriteCard;d.fav=fav&&fav.name;
+  if(Array.isArray(p.cards)){
+    var cs=p.cards.map(function(c){var mx=Number(c.maxLevel),lv=Number(c.level);return{n:c.name,l:lv+(CAP-mx)}}).filter(function(c){return c.n&&isFinite(c.l)});
+    cs.sort(function(a,b){return b.l-a.l||(a.n<b.n?-1:1)});
+    d.top=cs.slice(0,5);d.maxed=cs.filter(function(c){return c.l>=CAP}).length;
+  }
+  if(Array.isArray(battles)&&battles.length)d.bs=summarize(battles,normTag(p.tag));
+  return clean(d);
+}
+function summarize(bt,tag){
+  var rows=[];
+  bt.forEach(function(b){
+    if(!b||!Array.isArray(b.team)||!Array.isArray(b.opponent))return;
+    var me=b.team.filter(function(x){return x&&normTag(x.tag)===tag})[0]||b.team[0],op=b.opponent[0];
+    if(!me||!op||typeof me.crowns!=='number'||typeof op.crowns!=='number')return;
+    rows.push({win:me.crowns>op.crowns,my:me.crowns,op:op.crowns,opp:op.name,mode:b.gameMode&&b.gameMode.name?pretty(b.gameMode.name):(b.type?pretty(b.type):undefined),
+      deck:Array.isArray(me.cards)?me.cards.map(function(c){return c.name}):[],ot:op.startingTrophies||0});
+  });
+  if(!rows.length)return undefined;
+  var s={n:rows.length},cur=0,best=0;
+  rows.slice().reverse().forEach(function(r){cur=r.win?cur+1:0;if(cur>best)best=cur});
+  s.streak=best;
+  var modes={};rows.forEach(function(r){if(r.mode)modes[r.mode]=(modes[r.mode]||0)+1});
+  var mk=Object.keys(modes).sort(function(a,b){return modes[b]-modes[a]})[0];
+  if(mk){s.mode=mk;s.modeN=modes[mk]}
+  var decks={};rows.forEach(function(r){if(r.deck.length){var k=r.deck.slice().sort().join('|');(decks[k]=decks[k]||{c:0,d:r.deck}).c++}});
+  var dk=Object.keys(decks).sort(function(a,b){return decks[b].c-decks[a].c})[0];
+  if(dk){s.deck=decks[dk].d;s.deckN=decks[dk].c}
+  var bw=null,bsc=-1;rows.forEach(function(r){if(!r.win)return;var sc=(r.my-r.op)*1e6+r.ot;if(sc>bsc){bsc=sc;bw=r}});
+  if(bw)s.best={my:bw.my,op:bw.op,opp:bw.opp,mode:bw.mode};
+  return s;
+}
+
+/* ---------- slides ---------- */
+function slides(d){
+  var L=[];
+  function add(cls,fn){L.push({cls:cls,fn:fn})}
+  if(d.name){add('s1',function(r){
+    var i=0;
+    if(d.level!==undefined){var lv=el('div','lvl',null,i++);lv.appendChild(cnt(d.level));r.appendChild(lv)}
+    r.appendChild(el('div','k','Jugador',i++));
+    r.appendChild(el('div','big txt',d.name,i++));
+    var c=el('div','chips');
+    if(d.arena)c.appendChild(el('div','chip',d.arena,i++));
+    if(d.clan)c.appendChild(el('div','chip',d.clan,i++));
+    if(c.children.length)r.appendChild(c);
+  })}
+  if(d.battleCount!==undefined){add('s2',function(r){
+    r.appendChild(el('div','k','Partidas jugadas',0));
+    var b=el('div','big',null,1);b.appendChild(cnt(d.battleCount));r.appendChild(b);
+    var min=d.battleCount*3,h=Math.floor(min/60),m=min%60;
+    r.appendChild(el('div','line','≈ '+fmt.format(h)+' h '+m+' min jugados',2));
+    r.appendChild(el('div','small','Estimación: partidas × 3 min',3));
+  })}
+  if(d.wins!==undefined&&d.losses!==undefined&&d.wins+d.losses>0){add('s3',function(r){
+    var pct=d.wins/(d.wins+d.losses)*100;
+    r.appendChild(el('div','k','% de victorias',0));
+    var b=el('div','big',null,1);b.appendChild(cnt(pct.toFixed(1),1));b.appendChild(document.createTextNode('%'));r.appendChild(b);
+    var bar=el('div','bar split',null,2);var f=document.createElement('i');f.dataset.w=pct.toFixed(1);bar.appendChild(f);r.appendChild(bar);
+    var duo=el('div','duo');
+    var w=el('div','box win',null,3);var wb=document.createElement('b');wb.appendChild(cnt(d.wins));w.appendChild(wb);w.appendChild(el('span','','Victorias'));
+    var l=el('div','box lose',null,4);var lb=document.createElement('b');lb.appendChild(cnt(d.losses));l.appendChild(lb);l.appendChild(el('span','','Derrotas'));
+    duo.appendChild(w);duo.appendChild(l);r.appendChild(duo);
+  })}
+  if(d.threeCrown!==undefined){add('s4',function(r){
+    r.appendChild(el('div','k','Victorias de 3 coronas',0));
+    var b=el('div','big',null,1);b.appendChild(cnt(d.threeCrown));r.appendChild(b);
+    if(d.wins)r.appendChild(el('div','line',(d.threeCrown/d.wins*100).toFixed(1).replace('.',',')+'% de tus victorias',2));
+  })}
+  if(d.trophies!==undefined&&d.best!==undefined&&d.best>0){add('s5',function(r){
+    r.appendChild(el('div','k','Trofeos',0));
+    var b=el('div','big',null,1);b.appendChild(cnt(d.trophies));r.appendChild(b);
+    var bar=el('div','bar',null,2);var f=document.createElement('i');f.dataset.w=Math.min(100,d.trophies/d.best*100).toFixed(1);bar.appendChild(f);r.appendChild(bar);
+    r.appendChild(el('div','line','Mejor marca: '+fmt.format(d.best),3));
+  })}
+  if(d.fav||(d.top&&d.top.length)){add('s6',function(r){
+    var i=0;
+    if(d.fav){r.appendChild(el('div','k','Carta favorita',i++));r.appendChild(el('div','big txt',d.fav,i++))}
+    if(d.top&&d.top.length){
+      var rk=el('div','rank');
+      var hd=el('div','h','Mayor nivel'+(d.maxed?' · '+fmt.format(d.maxed)+' al nivel '+CAP:''),i++);rk.appendChild(hd);
+      d.top.forEach(function(c){var row=el('div','',null,i++);row.appendChild(el('span','',c.n));row.appendChild(el('span','','Nv '+c.l));rk.appendChild(row)});
+      r.appendChild(rk);
+    }
+  })}
+  if(d.don!==undefined||d.donRec!==undefined){add('s7',function(r){
+    r.appendChild(el('div','k','Donaciones',0));
+    var i=1;
+    if(d.don!==undefined){var b=el('div','big',null,i++);b.appendChild(cnt(d.don));r.appendChild(b);r.appendChild(el('div','line','dadas',i++))}
+    if(d.donRec!==undefined){var duo=el('div','duo',null,i++);var bx=el('div','box');var bb=document.createElement('b');bb.appendChild(cnt(d.donRec));bx.appendChild(bb);bx.appendChild(el('span','','Recibidas'));duo.appendChild(bx);
+      if(d.donTot!==undefined){var by=el('div','box');var bc=document.createElement('b');bc.appendChild(cnt(d.donTot));by.appendChild(bc);by.appendChild(el('span','','Total histórico'));duo.appendChild(by)}
+      r.appendChild(duo)}
+  })}
+  var bs=d.bs;
+  if(bs&&(bs.streak||bs.mode||(bs.deck&&bs.deck.length)||bs.best)){add('s8',function(r){
+    var i=0;
+    r.appendChild(el('div','k','Últimas '+bs.n+' batallas',i++));
+    if(bs.streak){var b=el('div','big',null,i++);b.appendChild(cnt(bs.streak));r.appendChild(b);r.appendChild(el('div','line','victorias seguidas (racha)',i++))}
+    var g=el('div','grid2');
+    if(bs.mode){var m=el('div','box',null,i++);m.appendChild(el('b','sm',bs.mode));m.appendChild(el('span','','Modo más jugado · '+bs.modeN+'×'));g.appendChild(m)}
+    if(bs.best){var w=el('div','box',null,i++);w.appendChild(el('b','sm',bs.best.my+' - '+bs.best.op+(bs.best.opp?' vs '+bs.best.opp:'')));w.appendChild(el('span','','Mejor victoria'+(bs.best.mode?' · '+bs.best.mode:'')));g.appendChild(w)}
+    if(bs.deck&&bs.deck.length){var k=el('div','box w',null,i++);var dk=el('div','deck');bs.deck.forEach(function(n){dk.appendChild(el('u','',n))});k.appendChild(dk);k.appendChild(el('span','','Mazo más usado · '+bs.deckN+'×'));g.appendChild(k)}
+    if(g.children.length)r.appendChild(g);
+  })}
+  add('s9',function(r){
+    var c=el('div','card',null,0);
+    c.appendChild(el('div','brand','Clash Royale Wrapped'));
+    c.appendChild(el('div','nm',d.name||('#'+d.tag)));
+    var sub=[];if(d.level!==undefined)sub.push('Nivel '+d.level);if(d.arena)sub.push(d.arena);if(d.clan)sub.push(d.clan);
+    if(sub.length)c.appendChild(el('div','sub',sub.join(' · ')));
+    var g=el('div','grid2');
+    function st(v,l,wide,sm){var b=el('div','box'+(wide?' w':''));b.appendChild(el('b',sm?'sm':'',v));b.appendChild(el('span','',l));g.appendChild(b)}
+    if(d.battleCount!==undefined)st(fmt.format(d.battleCount),'Partidas');
+    if(d.wins!==undefined&&d.losses!==undefined&&d.wins+d.losses>0)st((d.wins/(d.wins+d.losses)*100).toFixed(1).replace('.',',')+'%','Victorias');
+    if(d.threeCrown!==undefined)st(fmt.format(d.threeCrown),'3 coronas');
+    if(d.trophies!==undefined)st(fmt.format(d.trophies)+(d.best?' / '+fmt.format(d.best):''),'Trofeos / mejor',false,true);
+    if(d.fav)st(d.fav,'Carta favorita',true,true);
+    if(d.don!==undefined||d.donRec!==undefined)st(fmt.format(d.don||0)+' / '+fmt.format(d.donRec||0),'Donadas / recibidas',false,true);
+    if(bs&&bs.streak)st(String(bs.streak),'Mejor racha');
+    c.appendChild(g);r.appendChild(c);
+    var b=el('button','btn alt again','Otra cuenta',5);b.type='button';b.addEventListener('click',function(e){e.stopPropagation();closeStory()});
+    b.addEventListener('pointerup',function(e){e.stopPropagation()});r.appendChild(b);
+  });
+  return L;
+}
+
+/* ---------- historia ---------- */
+var S_=[],idx=0;
+function openStory(d){
+  S_=slides(d);idx=0;
+  var bars=$('bars');bars.textContent='';
+  S_.forEach(function(){bars.appendChild(document.createElement('i'))});
+  $('entry').classList.add('hidden');$('story').classList.remove('hidden');
+  show(0);
+}
+function closeStory(){$('story').classList.add('hidden');$('entry').classList.remove('hidden');$('stage').textContent=''}
+function show(i){
+  if(i<0||i>=S_.length)return;
+  idx=i;
+  Array.prototype.forEach.call($('bars').children,function(b,k){b.className=k<=i?'d':''});
+  var st=$('stage');st.textContent='';
+  var s=el('div','slide '+S_[i].cls);S_[i].fn(s);st.appendChild(s);tick(s);
+}
+(function(){
+  var sx=0,sy=0,on=false,story=$('story');
+  story.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;on=true;sx=e.clientX;sy=e.clientY});
+  story.addEventListener('pointerup',function(e){
+    if(!on)return;on=false;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){show(idx+(dx<0?1:-1));return}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12){var w=story.getBoundingClientRect();show(idx+((e.clientX-w.left)<w.width*.3?-1:1))}
+  });
+  story.addEventListener('pointercancel',function(){on=false});
+  addEventListener('keydown',function(e){if($('story').classList.contains('hidden'))return;if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);if(e.key==='Escape')closeStory()});
+  $('close').addEventListener('click',closeStory);
+})();
+
+/* ---------- cuentas guardadas (en este dispositivo; nunca se guarda el token) ---------- */
+var KEY='crw-cuentas';
+function loadAcc(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function save(d){
+  if(!d.tag)return;
+  try{
+    var o={};Object.keys(d).forEach(function(k){if(d[k]!==undefined)o[k]=d[k]});o.savedAt=Date.now();
+    var a=loadAcc().filter(function(x){return x&&normTag(x.tag)!==d.tag});a.unshift(o);
+    localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)));
+  }catch(e){}
+  renderAccounts();
+}
+function renderAccounts(){
+  var rows=loadAcc().filter(function(x){return x&&normTag(x.tag)}).sort(function(a,b){return (Number(b.savedAt)||0)-(Number(a.savedAt)||0)}).slice(0,30);
+  var box=$('acclist');box.textContent='';
+  rows.forEach(function(raw){
+    var d=clean(raw),b=document.createElement('button');b.type='button';b.className='acc';
+    b.appendChild(el('b','',d.name||('#'+d.tag)));
+    b.appendChild(el('i','','#'+d.tag));
+    if(d.level!==undefined)b.appendChild(el('em','',String(d.level)));
+    b.addEventListener('click',function(){openStory(d)});
+    box.appendChild(b);
+  });
+  $('accwrap').classList.toggle('hidden',!rows.length);
+}
+
+/* ---------- entrada ---------- */
+var mode='api',busy=false;
+function msg(t){$('msg').textContent=t||''}
+function setMode(m){mode=m;$('tab-api').classList.toggle('on',m==='api');$('tab-json').classList.toggle('on',m==='json');$('pane-api').classList.toggle('hidden',m!=='api');$('pane-json').classList.toggle('hidden',m!=='json');msg('');cmds()}
+$('tab-api').addEventListener('click',function(){setMode('api')});
+$('tab-json').addEventListener('click',function(){setMode('json')});
+function cmds(){
+  var t=normTag($('tag').value)||'TAG';
+  $('cmd').value='curl -H "Authorization: Bearer TOKEN" "https://api.clashroyale.com/v1/players/%23'+t+'"\ncurl -H "Authorization: Bearer TOKEN" "https://api.clashroyale.com/v1/players/%23'+t+'/battlelog"';
+}
+$('tag').addEventListener('input',cmds);cmds();
+$('copycmd').addEventListener('click',function(){
+  cmds();
+  try{navigator.clipboard.writeText($('cmd').value).then(function(){msg('Copiado')},function(){$('cmd').select();msg('Seleccionado: cópialo')})}
+  catch(e){$('cmd').select();msg('Seleccionado: cópialo')}
+});
+
+/* Con token: API oficial y luego el proxy de RoyaleAPI.
+   Sin token: servidor local (servidor.py), que usa la variable de entorno CR_TOKEN. */
+var BASES=['https://api.clashroyale.com/v1','https://proxy.royaleapi.dev/v1'];
+var LOCAL=(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.port==='8787'?location.origin:'http://127.0.0.1:8787')+'/v1';
+async function apiGet(path,token){
+  var bases=token?BASES:[LOCAL],last=null;
+  for(var i=0;i<bases.length;i++){
+    try{
+      var r=await fetch(bases[i]+path,token?{headers:{Authorization:'Bearer '+token}}:{});
+      if(r.ok)return await r.json();
+      last={status:r.status};
+      if(r.status===404)break;
+    }catch(e){if(!last)last={net:true}}
+  }
+  throw last||{net:true};
+}
+function finish(d){
+  if(!d.tag&&!d.name){msg('Los datos no tienen jugador.');return}
+  save(d);msg('');openStory(d);
+}
+$('go').addEventListener('click',async function(){
+  if(busy)return;
+  msg('');
+  var tag=normTag($('tag').value);
+  if(mode==='api'){
+    var token=$('token').value.trim();
+    if(!tag){msg('Player Tag inválida.');return}
+    busy=true;$('go').disabled=true;$('go').textContent='Cargando…';
+    try{
+      var p=await apiGet('/players/%23'+tag,token);
+      var b=null;try{b=await apiGet('/players/%23'+tag+'/battlelog',token)}catch(e){}
+      $('token').value='';token=null;
+      finish(fromApi(p,b));
+    }catch(e){
+      var conToken=!!token;token=null;
+      if(e&&e.status===404)msg('Player Tag no encontrada.');
+      else if(e&&(e.status===403||e.status===400))msg(conToken?'Token inválido o IP no autorizada.':'El token del servidor local no es válido o su IP no está autorizada.');
+      else if(e&&e.status===429)msg('Demasiadas consultas. Espera un momento.');
+      else if(e&&e.status)msg('La API respondió con error '+e.status+'.');
+      else if(!conToken)msg('Falta el token o el servidor local no está abierto.');
+      else{setMode('json');msg('No se pudo usar la API con ese token. Pega los dos JSON.')}
+    }
+    busy=false;$('go').disabled=false;$('go').textContent='Ver mi Wrapped';
+  }else{
+    var p2,b2=null;
+    try{p2=JSON.parse($('jp').value)}catch(e){msg('El JSON de /players no es válido.');return}
+    if(!p2||typeof p2!=='object'||Array.isArray(p2)){msg('El JSON de /players no es válido.');return}
+    if($('jb').value.trim()){try{b2=JSON.parse($('jb').value);if(b2&&Array.isArray(b2.items))b2=b2.items}catch(e){msg('El JSON de /battlelog no es válido.');return}}
+    finish(fromApi(p2,Array.isArray(b2)?b2:null));
+  }
+});
+
+renderAccounts();
+})();
+</script>
+</body>
+</html>
